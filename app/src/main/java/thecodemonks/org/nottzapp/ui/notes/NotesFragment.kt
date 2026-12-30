@@ -88,10 +88,12 @@ class NotesFragment : Fragment(R.layout.notes_fragment) {
     private fun onClickNotes() {
         // onclick navigate to add notes
         notesAdapter.setOnItemClickListener {
+            val navController = findNavController()
+            if (navController.currentDestination?.id != R.id.notesFragment) return@setOnItemClickListener
             val bundle = Bundle().apply {
                 putSerializable("notes", it)
             }
-            findNavController().navigate(
+            navController.navigate(
                 R.id.action_notesFragment_to_notesDetailsFragment,
                 bundle
             )
